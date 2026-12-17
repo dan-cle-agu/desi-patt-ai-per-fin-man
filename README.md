@@ -19,7 +19,7 @@ This module implements 4 classic architectural patterns:
 python -m unittest discover -v
 ```
 
-**Result**: 38 tests PASSED (0 errors, 0 failures)
+**Result**: 39 tests PASSED (0 errors, 0 failures)
 
 ### Running Demo
 ```bash
@@ -35,31 +35,37 @@ DEMO: Demonstration of 4 Architectural Patterns
 >>> Balance: Creating new instance...
 >>> Singleton created: Net Balance: +0.00 USD
 
->>> [Observer]: Registered PrintObserver
 >>> [LowBalanceAlertObserver] Initializing Observer with threshold of +100.00
+>>> [Balance]: Registered PrintObserver
+>>> [Balance]: Registered LowBalanceAlertObserver
 
+>>> Balance: Reusing existing instance.
 >>> Singleton verified: True
-
->>> Adapter: [INCOME] 1200.00 USD
 
 >>> Balance: Adding income of 1200.00 USD
 >>> [PrintObserver]: Balance updated to +1200.00 USD by: [INCOME] 1200.00 USD
+>>> Adapter: [INCOME] 1200.00 USD
+>>> Balance: Subtracting expense of 1300.00 USD
+>>> [PrintObserver]: Balance updated to -100.00 USD by: [EXPENSE] 1300.00 USD
+>>> [LowBalanceAlertObserver]: ALERT! Balance -100.00 USD is below threshold 100.00 USD by [EXPENSE] 1300.00 USD!
 
->>> Command execute: +100.00 USD
+>>> Balance: Resetting balance to 0.0
+>>> Balance: Adding income of 100.00 USD
 >>> TransactionHistory: Command executed. Balance: +100.00 USD
-
->>> Balance after undo: +0.00 USD
+>>> Command execute: +100.000000
+>>> Balance: Setting balance to 0.00 USD
 >>> TransactionHistory: Undo successful. Balance restored to +0.00 USD
+>>> Balance after undo: +0.000000
 >>> Undo successful: balance restored correctly to 0.00 USD
-
->>> Command execute 2nd time: +50.00 USD
+>>> Balance: Adding income of 50.00 USD
 >>> TransactionHistory: Command executed. Balance: +50.00 USD
-
->>> Balance after 2nd undo: +0.00 USD
+>>> Command execute 2nd time: +50.000000
+>>> Balance: Setting balance to 0.00 USD
 >>> TransactionHistory: Undo successful. Balance restored to +0.00 USD
-
->>> Command redo: +50.00 USD
->>> TransactionHistory: Redo successful. Balance restored to +50.00 USD
+>>> Balance after 2nd undo: +0.000000
+>>> Balance: Adding income of 50.00 USD
+>>> TransactionHistory: Redo successful. Balance restored to +0.00 USD
+>>> Command redo: +50.000000
 >>> Redo successful!
 
 Demonstration of Command Pattern with Undo/Redo completed.
@@ -111,4 +117,4 @@ Guarantees a single instance of the  object throughout the system.
 
 #### Features
 - Singleton via  method (thread-safe)
-- Methods: apply_transaction(), reset(), summary(), get_balance(), attach(), detach()
+- Methods: apply_transaction(), reset(), summary(), get_balance(), attach_balance(), detach()

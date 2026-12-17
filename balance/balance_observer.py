@@ -41,8 +41,6 @@ class PrintObserver(IBalanceObserver):
             transaction: The transaction that caused the change.
         """
         print(f">>> [PrintObserver]: Balance updated to {balance:+.2f} USD by: {transaction}")
-
-
 class LowBalanceAlertObserver(IBalanceObserver):
     """
     Observer that alerts when balance falls below threshold.

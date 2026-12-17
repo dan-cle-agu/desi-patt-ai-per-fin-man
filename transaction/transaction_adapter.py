@@ -14,7 +14,10 @@ class TransactionAdapter:
         if not hasattr(self.external_transaction, "typ") or self.external_transaction.typ != "income":
             raise ValueError("Only 'income' transactions are supported")
 
-        return Transaction(amount=self.external_transaction.amount, category=TransactionCategory.INCOME)
+        return Transaction(
+            amount=self.external_transaction.amount,
+            category=TransactionCategory.INCOME,
+        )
 
     def get_description(self) -> str:
         """Returns a detailed description of the adapted transaction."""

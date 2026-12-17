@@ -23,8 +23,8 @@ def main():
     printObserver = PrintObserver()
     lowBalanceAlert = LowBalanceAlertObserver(threshold=100)  # Alert if balance < -100
 
-    balance.attach(printObserver)
-    balance.attach(lowBalanceAlert)
+    balance.attach_observer(printObserver)
+    balance.attach_observer(lowBalanceAlert)
     print()
 
     # Verify that the singleton variable `balance` is the same as Balance() call

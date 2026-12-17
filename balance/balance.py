@@ -43,7 +43,7 @@ class Balance:
         if self._balance == 0.0:  # Only initialize if first time
             pass
 
-    def attach(self, observer):
+    def attach_observer(self, observer):
         """
         Register an observer to receive change notifications.
 
@@ -54,7 +54,7 @@ class Balance:
         """
         if observer not in self._observers:
             self._observers.append(observer)
-            print(f">>> [Observer]: Registered {type(observer).__name__}")
+            print(f">>> [Balance]: Registered {type(observer).__name__}")
 
     def detach(self, observer):
         """
@@ -134,7 +134,7 @@ class Balance:
         if transaction.category == TransactionCategory.INCOME:
             self.add_income(transaction.amount)
         elif transaction.category == TransactionCategory.EXPENSE:
-            self.add_expense(abs(transaction.amount))  # Use absolute value
+            self.add_expense(transaction.amount)  # Use negative value directly
         else:
             raise ValueError(f"Unknown category: {transaction.category}")
 

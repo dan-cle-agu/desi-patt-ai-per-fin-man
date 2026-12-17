@@ -1,5 +1,6 @@
 import unittest
-from command.transaction_command import TransactionCommand, ApplyTransactionCommand, TransactionHistory
+
+from command.transaction_command import ApplyTransactionCommand, TransactionHistory
 from balance.balance import Balance
 from transaction.transaction import Transaction
 from transaction.transaction_category import TransactionCategory

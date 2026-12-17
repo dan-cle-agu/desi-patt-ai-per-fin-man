@@ -1,7 +1,6 @@
 # transaction_command.py - Command pattern implementation with Undo/Redo
 
 from abc import ABC, abstractmethod
-from transaction.transaction_category import TransactionCategory
 
 
 class ExternalFreelanceIncome:
@@ -147,7 +146,7 @@ class TransactionHistory:
         """Check if there are commands available for undo."""
         return len(self._history) > 0
 
-    def undo(self):
+    def undo(self) -> bool:
         """Undo the last operation performed.
 
         Restores balance to previous state.
@@ -183,7 +182,7 @@ class TransactionHistory:
         """Check if there are commands available for redo."""
         return len(self._future_commands) > 0
 
-    def redo(self):
+    def redo(self) -> bool:
         """Redo the last operation that was undone.
 
         Restores balance after re-applying the transaction.
@@ -195,8 +194,8 @@ class TransactionHistory:
             return False
 
         try:
-            # Get next command from redo stack
-            command = self._future_commands.pop(0)
+            # Get next command from redo stack - replay most recently undone first
+            command = self._future_commands.pop()  # Use pop() instead of pop(0) to get most recent
 
             # Restore previous state (before undo)
             restored_balance = command.restore_state()
@@ -213,10 +212,10 @@ class TransactionHistory:
         except Exception as e:
             print(f">>> [TransactionHistory]: Error while redoing - {e}")
             # Reinsert into redo stack if fails
-            self._future_commands.insert(0, command) if "command" in locals() else None
+            self._future_commands.append(command)
             return False
 
-    def clear(self):
+    def clear(self) -> None:
         """Clear both history stacks."""
         self._history.clear()
         self._future_commands.clear()

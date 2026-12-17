@@ -1,4 +1,5 @@
 import unittest
+
 from transaction.transaction import Transaction
 from transaction.transaction_category import TransactionCategory
 
