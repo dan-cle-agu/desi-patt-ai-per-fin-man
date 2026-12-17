@@ -1,0 +1,8 @@
+ai-workspace/
+venv/
+__pycache__
+*.pyc
+*.pyo
+
+suggestions/
+fixes
