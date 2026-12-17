@@ -40,7 +40,13 @@ class PrintObserver(IBalanceObserver):
             balance: New balance value as float.
             transaction: The transaction that caused the change.
         """
-        print(f">>> [PrintObserver]: Balance updated to {balance:+.2f} USD by: {transaction}")
+
+        print(
+            f">>> [PrintObserver]: Balance updated to "
+            f"{balance:+.2f} USD by: {transaction}"
+        )
+
+
 class LowBalanceAlertObserver(IBalanceObserver):
     """
     Observer that alerts when balance falls below threshold.
@@ -56,7 +62,10 @@ class LowBalanceAlertObserver(IBalanceObserver):
             threshold: Minimum balance threshold (default 0.0).
         """
         self.threshold = threshold
-        print(f">>> [LowBalanceAlertObserver] Initializing Observer with threshold of {threshold:+.2f}")
+        print(
+            f">>> [LowBalanceAlertObserver] Initializing "
+            f"Observer with threshold of {threshold:+.2f}"
+        )
 
     def update(self, balance: float, transaction):
         """Alert if balance falls below threshold.
@@ -66,4 +75,8 @@ class LowBalanceAlertObserver(IBalanceObserver):
             transaction: The transaction that caused the change.
         """
         if balance < self.threshold:
-            print(f">>> [LowBalanceAlertObserver]: ALERT! Balance {balance:+.2f} USD is below threshold {self.threshold:.2f} USD by {transaction}!")
+            print(
+                f">>> [LowBalanceAlertObserver]: ALERT! "
+                f"Balance {balance:+.2f} USD is below threshold "
+                f"{self.threshold:.2f} USD by {transaction}!"
+            )

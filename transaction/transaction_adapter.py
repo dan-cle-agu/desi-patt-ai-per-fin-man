@@ -6,6 +6,7 @@ from transaction.transaction_category import TransactionCategory
 
 class TransactionAdapter:
     """Adapts ExternalFreelanceIncome to internal Transaction domain."""
+
     
     def __init__(self, external_transaction):
         self.external_transaction = external_transaction
@@ -27,6 +28,7 @@ class TransactionAdapter:
 
 
 class ExternalFreelanceIncome:
+
     """External domain model for freelance income from third-party platforms."""
     
     def __init__(self, amount: float, invoice_id: str, description: str):

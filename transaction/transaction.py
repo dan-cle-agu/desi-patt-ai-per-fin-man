@@ -14,9 +14,14 @@ class Transaction:
         return f"[{self.category.name}] {abs(self.amount):.2f} USD"
 
     def __eq__(self, other):
+        """Check equality based on absolute value and category."""
         if not isinstance(other, Transaction):
             return False
-        return abs(self.amount) == abs(other.amount) and self.category == other.category
+        return (
+            abs(self.amount) == abs(other.amount)
+            and self.category == other.category
+        )
 
     def __repr__(self):
+        """Return a string representation of the transaction."""
         return f"Transaction(amount={self.amount}, category={self.category.name})"

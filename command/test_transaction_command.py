@@ -1,6 +1,6 @@
 import unittest
 
-from command.transaction_command import ApplyTransactionCommand, TransactionHistory
+from command.transaction_command import ApplyTransactionCommand, TransactionHistory  # noqa: E501
 from balance.balance import Balance
 from transaction.transaction import Transaction
 from transaction.transaction_category import TransactionCategory

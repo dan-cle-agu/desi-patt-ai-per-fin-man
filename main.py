@@ -21,7 +21,9 @@ def main():
 
     # Register observers for the Observer pattern
     printObserver = PrintObserver()
-    lowBalanceAlert = LowBalanceAlertObserver(threshold=100)  # Alert if balance < -100
+    lowBalanceAlert = LowBalanceAlertObserver(  # noqa: E501
+        threshold=100  # Alert if balance < -100
+    )
 
     balance.attach_observer(printObserver)
     balance.attach_observer(lowBalanceAlert)
@@ -32,7 +34,9 @@ def main():
     print()
 
     # Demo Adapter: Converts ExternalFreelanceIncome to Transaction
-    freelance_income = ExternalFreelanceIncome(1200, "INV-98765", "Mobile App Project")
+    freelance_income = ExternalFreelanceIncome(  # noqa: E501
+        amount=1200, invoice_id="INV-98765", description="Mobile App Project"
+    )
     adapter = TransactionAdapter(freelance_income)
     adapted_transaction = adapter.to_transaction()
     balance.apply_transaction(adapted_transaction)
@@ -60,7 +64,7 @@ def main():
     print(f">>> Balance after undo: {balance.get_balance():+f}")
 
     # Verify that undo restored the balance correctly
-    assert balance.get_balance() == 0.0, "Undo did not restore the balance correctly"
+    assert balance.get_balance() == 0.0, "Undo did not restore the balance correctly"  # noqa: E501
     print(">>> Undo successful: balance restored correctly to 0.00 USD")
 
     t2 = Transaction(50, TransactionCategory.INCOME)
@@ -79,7 +83,7 @@ def main():
     print(f">>> Command redo: {balance.get_balance():+f}")
 
     # Verify that redo correctly re-applied the transaction
-    assert balance.get_balance() == 50.0, "Redo did not re-apply the transaction correctly"
+    assert balance.get_balance() == 50.0, "Redo did not re-apply the transaction correctly"  # noqa: E501
     print(">>> Redo successful!")
 
     print()

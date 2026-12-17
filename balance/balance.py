@@ -19,7 +19,8 @@ class Balance:
         """
         Magic method for implementing Singleton.
 
-        If an instance already exists, returns the existing one; otherwise creates a new one.
+        If an instance already exists, returns the existing one;
+        otherwise creates a new one.
 
         Returns:
             Unique instance of Balance (or the existing one).
