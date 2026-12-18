@@ -24,4 +24,7 @@ class Transaction:
 
     def __repr__(self):
         """Return a string representation of the transaction."""
-        return f"Transaction(amount={self.amount}, category={self.category.name})"
+        return (
+            f"Transaction(amount={self.amount}, "
+            f"category={self.category.name})"
+        )

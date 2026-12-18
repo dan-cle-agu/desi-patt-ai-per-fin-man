@@ -4,7 +4,8 @@ from abc import ABC, abstractmethod
 
 
 class ExternalFreelanceIncome:
-    """Class for representing external freelance income that needs adaptation."""
+    """Class for representing external freelance income
+    that needs adaptation."""
 
     def __init__(self, amount: float, invoice_id: str, description: str):
         self.amount = amount
@@ -31,12 +32,12 @@ class TransactionCommand(ABC):
 
 
 class ApplyTransactionCommand(TransactionCommand):
-    """Concrete command to apply a transaction to the balance."""
-
-    """
-    Encapsulates a single financial operation and provides execute() and undo().
+    """Concrete command to apply a transaction to the balance.
+    Encapsulates a single financial operation and provides
+    execute() and undo().
     Receives Balance as dependency (dependency injection).
-    Does not manage command history - that belongs to TransactionHistory.
+    Does not manage command history - that belongs to
+    TransactionHistory.
     """
 
     def __init__(self, transaction):
@@ -102,7 +103,9 @@ class TransactionHistory:
                     f"using attach_balance()"
                 )
             new_balance = command.execute(self._balance_dependency)
-            command.save_state_for_history(self._balance_dependency.get_balance())
+            command.save_state_for_history(
+                self._balance_dependency.get_balance()
+            )
             self._history.append(command)
             self._future_commands.clear()
             print(
@@ -152,7 +155,9 @@ class TransactionHistory:
             command = self._future_commands.pop()
             restored_balance = command.restore_state()
             command.execute(self._balance_dependency)
-            command.save_state_for_history(self._balance_dependency.get_balance())
+            command.save_state_for_history(
+                self._balance_dependency.get_balance()
+            )
             self._history.append(command)
             print(
                 f">>> TransactionHistory: Redo successful. "

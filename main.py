@@ -4,7 +4,11 @@ from balance.balance import Balance
 from balance.balance_observer import PrintObserver, LowBalanceAlertObserver
 from transaction.transaction import Transaction
 from transaction.transaction_category import TransactionCategory
-from command.transaction_command import ApplyTransactionCommand, TransactionHistory, ExternalFreelanceIncome
+from command.transaction_command import (
+    ApplyTransactionCommand,
+    TransactionHistory,
+    ExternalFreelanceIncome,
+)
 from transaction.transaction_adapter import TransactionAdapter
 
 
@@ -29,7 +33,8 @@ def main():
     balance.attach_observer(lowBalanceAlert)
     print()
 
-    # Verify that the singleton variable `balance` is the same as Balance() call
+    # Verify that the singleton variable `balance`
+    # is the same as Balance() call
     print(f">>> Singleton verified: {balance is Balance()}")
     print()
 

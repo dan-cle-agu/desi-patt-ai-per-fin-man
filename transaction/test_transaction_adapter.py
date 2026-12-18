@@ -58,7 +58,8 @@ class TestTransactionAdapter(unittest.TestCase):
         self.assertEqual(txn.amount, 300)
         self.assertEqual(str(txn), "[INCOME] 300.00 USD")
         print(
-            f">>> test_external_freelance_income_direct: PASSED (str) {str(txn)}"
+            ">>> test_external_freelance_income_direct: "
+            f"PASSED (str) {str(txn)}"
         )
 
     def test_adapter_str_representation(self):
